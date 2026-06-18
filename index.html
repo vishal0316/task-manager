@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-theme="light">
+  <main>
+    <div class="navbar-section">
+      <h1>Task Manager</h1>
+      <button id="theme">DARK</button>
+    </div>
+
+    <div class="task-section">
+      <form>
+        <div class="task-name">
+          <label for="task-title">Task Name</label>
+          <input type="text" id="task-title" value="" placeholder="enter task here....." />
+        </div>
+
+        <div class="dropdown">
+          <label for="task-category">Category</label>
+          <select name="task-category" id="task-category">
+            <option value="htmlcss">HTML/CSS</option>
+            <option value="js">JS</option>
+            <option value="practice">Practice</option>
+            <option value="dsa">DSA</option>
+          </select>
+        </div>
+
+        <button type="submit">Add Task</button>
+      </form>
+    </div>
+
+    <div class="controls-section">
+      <div class="filters">
+        <input type="text" id="search-task" placeholder="🔍 Search tasks..." />
+        <select id="filter-category">
+          <option value="all">All Categories</option>
+          <option value="htmlcss">HTML/CSS</option>
+          <option value="js">JS</option>
+          <option value="practice">Practice</option>
+          <option value="dsa">DSA</option>
+        </select>
+      </div>
+      <div class="stats-area">
+        <p>
+          Pending: <span id="pending-count" class="count-badge">0</span> |
+          Completed: <span id="completed-count" class="count-badge">0</span>
+        </p>
+        <button id="clear-all-btn">Clear All Tasks</button>
+      </div>
+    </div>
+
+    <div class="tasks"></div>
+
+    <div class="task-section rubric-section">
+      <h2>Event Propagation Lab</h2>
+      <p style="margin-bottom: 15px; font-size: 0.9rem;">
+        Check the console to see the capture and bubble order.
+      </p>
+
+      <div id="grandparent" class="prop-box level-1">
+        Grandparent
+        <div id="parent" class="prop-box level-2">
+          Parent
+          <button id="childButton" class="prop-btn">
+            Child Button - Click Me
+          </button>
+        </div>
+      </div>
+
+      <div class="log-area">
+        <ul id="propagationLog"></ul>
+        <button id="clearLogBtn">Clear Log</button>
+      </div>
+    </div>
+
+    <div class="task-section rubric-section">
+      <h2>Browser Rendering Pipeline</h2>
+      <div class="pipeline-flow">
+        <p>
+          <span>HTML</span> ➔ <span>Parsing</span> ➔
+          <span>Tokenization</span> ➔ <span class="tree">DOM Tree</span>
+        </p>
+        <p><span>CSS</span> ➔ <span class="tree">CSSOM Tree</span></p>
+        <p class="final-step">
+          <span>(DOM Tree + CSSOM Tree)</span> ➔
+          <span class="render">Render Tree</span>
+        </p>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
